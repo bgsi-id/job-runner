@@ -155,7 +155,7 @@ manage *args: devenv
     $BIN/python manage.py {{ args }}
 
 add-job *args:
-    just manage add_job {{ args }} --backend test
+    just manage add_job {{ args }}
 
 pause:
     just manage pause on test

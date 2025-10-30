@@ -5,7 +5,7 @@ from pathlib import Path
 # A list of known available backends
 # The controller uses this to validate each job is from a known backend
 # The agent uses it to validate its BACKEND config
-BACKENDS = os.environ.get("BACKENDS", "test,tpp,emis,ted").strip().split(",")
+BACKENDS = os.environ.get("BACKENDS", "test,tpp,emis,ted,dwh").strip().split(",")
 
 # Used for tracing in both agent and controller
 # This refers to a file created in the docker image by Dockerfile
@@ -37,13 +37,14 @@ WORKDIR = Path(os.environ.get("WORKDIR", default_work_dir)).resolve()
 GIT_REPO_DIR = WORKDIR / "repos"
 
 GITHUB_PROXY_DOMAIN = os.environ.get(
-    "GITHUB_PROXY_DOMAIN", "github-proxy.opensafely.org"
+    "GITHUB_PROXY_DOMAIN",
+    "github.com",  # for testing
 )
 PRIVATE_REPO_ACCESS_TOKEN = os.environ.get("PRIVATE_REPO_ACCESS_TOKEN", "")
 
 # Used by the controller to validate database name passed in a job request
 # Used by the agent to build database URLS
-VALID_DATABASE_NAMES = ["default", "include_t1oo"]
+VALID_DATABASE_NAMES = ["default", "include_t1oo", "dwh"]
 
 # What github organisations we are allowed to checkout code from
 ALLOWED_GITHUB_ORGS = (

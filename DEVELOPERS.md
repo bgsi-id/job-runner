@@ -1,26 +1,48 @@
 # Developer notes
 
-- [Local development](#local-development)
-  - [Pre-requisites](#prerequisites-for-local-development)
-  - [Getting started](#getting-started)
-  - [Running jobs locally](#running-jobs-locally)
-  - [Running jobs with a local job-server](#running-locally-with-a-local-job-server)
-  - [Testing](#testing)
-- [Operating Principles](#operating-principles)
-- [Architecture](#architecture)
-  - [The RAP Agent](#the-rap-agent)
-  - [The RAP Controller](#the-rap-controller)
-  - [The RAP Controller APIs](#the-rap-controller-apis)
-  - [Configuration](#configuration)
-  - [Job State](#job-state)
-- [Running jobs on the test backend](#running-jobs-on-the-test-backend)
-- [job-runner docker image](#job-runner-docker-image)
-- [Database schema and migrations](#database-schema-and-migrations)
-- [Deployment](#deploying)
-- [Running controller commands in production](running-controller-commands-in-production)
-  - [Turn manual database maintenance mode on/off](#turn-manual-database-maintenance-mode-onoff-on-a-specific-backend)
-  - [Pause a backend](#pause-a-backend)
-  - [Prepare for reboot](#prepare-for-reboot)
+- [Developer notes](#developer-notes)
+  - [Local development](#local-development)
+    - [Prerequisites for local development](#prerequisites-for-local-development)
+    - [Just](#just)
+    - [Python](#python)
+    - [Docker](#docker)
+    - [Getting started](#getting-started)
+    - [Optional](#optional)
+      - [GitHub PAT](#github-pat)
+      - [Docker images](#docker-images)
+    - [Running jobs locally](#running-jobs-locally)
+    - [Running locally with a local job-server](#running-locally-with-a-local-job-server)
+      - [Setup and run job-server locally](#setup-and-run-job-server-locally)
+      - [Configure job-runner settings](#configure-job-runner-settings)
+      - [Run all the things](#run-all-the-things)
+      - [Submit a job](#submit-a-job)
+      - [Simulating multiple backends](#simulating-multiple-backends)
+    - [Testing](#testing)
+      - [Testing in docker](#testing-in-docker)
+  - [Operating principles](#operating-principles)
+    - [Consuming jobs](#consuming-jobs)
+    - [Output locations](#output-locations)
+    - [Project.yaml](#projectyaml)
+  - [Architecture](#architecture)
+    - [The RAP Agent](#the-rap-agent)
+    - [The RAP Controller](#the-rap-controller)
+    - [The RAP Controller APIs](#the-rap-controller-apis)
+      - [Controller Task API](#controller-task-api)
+      - [RAP API](#rap-api)
+    - [Configuration](#configuration)
+    - [Job State](#job-state)
+  - [Running jobs on the test backend](#running-jobs-on-the-test-backend)
+    - [Using job-server](#using-job-server)
+    - [Viewing logs in the server](#viewing-logs-in-the-server)
+  - [job-runner docker image](#job-runner-docker-image)
+  - [Database schema and migrations](#database-schema-and-migrations)
+    - [Adding a migration](#adding-a-migration)
+    - [Applying migrations](#applying-migrations)
+  - [Deploying](#deploying)
+  - [Running commands in production](#running-commands-in-production)
+    - [Turn manual database maintenance mode on/off on a specific backend](#turn-manual-database-maintenance-mode-onoff-on-a-specific-backend)
+    - [Pause a backend](#pause-a-backend)
+    - [Prepare for reboot](#prepare-for-reboot)
 
 
 ## Local development
@@ -119,7 +141,7 @@ Adding jobs locally is most easily done with the `just add-job` command, which
 calls `jobrunner.cli.controller.add_job` with a study repo, an action to run, and
 a backend to run it on e.g.
 ```
-just add-job https://github.com/opensafely/test-age-distribution run_all --backend test
+just add-job https://github.com/abdulfaqihalm/test-age-distribution run_all --backend dwh
 ```
 
 As well as URLs this will accept paths to local git repos e.g.

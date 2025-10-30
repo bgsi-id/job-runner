@@ -24,11 +24,13 @@ def test_job_limits_from_env(monkeypatch):
         "DEFAULT_FOO_LIMIT": "4",
         "TPP_FOO_LIMIT": "10",
         "TEST_FOO_LIMIT": "1",
+        "DWH_FOO_LIMIT": "8",
     }
     assert job_limits_from_env(env, "foo_limit", 6, float) == {
         "tpp": 10.0,
         "test": 1.0,
         "emis": 4.0,
+        "dwh": 4.0,
     }
 
 

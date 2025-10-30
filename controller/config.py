@@ -47,19 +47,21 @@ CLIENT_TOKENS = client_tokens_from_env(os.environ)
 # TICK trace interval
 TICK_POLL_INTERVAL = float(os.environ.get("TICK_POLL_INTERVAL", "30"))
 
+# For testing purposes of CKG
 ALLOWED_IMAGES = {
     "ehrql",
-    "stata-mp",
+    "ehrql-dev",  # this is of the test
+    # "stata-mp",
     "r",
-    "jupyter",
+    # "jupyter",
     "python",
-    "sqlrunner",
+    # "sqlrunner",
 }
 
 # Set workers per-backend. This will be used by the controller to
 # determine if there are enough resources available to start a new
 # job running.
-default_workers = {"test": 2, "tpp": 10, "emis": 10}
+default_workers = {"test": 2, "tpp": 10, "emis": 10, "dwh": 2}
 MAX_WORKERS = {
     backend: int(
         os.environ.get(f"{backend.upper()}_MAX_WORKERS")

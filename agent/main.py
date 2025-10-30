@@ -186,7 +186,7 @@ def handle_run_job_task(task, api):
 
     initial_job_status = api.get_status(job, cancelled=True)
     span.set_attributes({"initial_job_status": initial_job_status.state.name})
-
+    log.error(f"DUMMY DATA STATE: {config.USING_DUMMY_DATA_BACKEND}")
     with set_log_context(job_definition=job):
         job_status = api.get_status(job)
 
@@ -221,8 +221,8 @@ def handle_run_job_task(task, api):
                 api.prepare(job)
                 new_status = api.get_status(job)
                 update_job_task(task, new_status, previous_status=preparing_status)
-
             case ExecutorState.PREPARED:
+                log.error(f"ALLOW DATABASE ACCRESS: {job.allow_database_access}")
                 if job.allow_database_access:
                     inject_db_secrets(job)
 

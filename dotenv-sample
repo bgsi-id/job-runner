@@ -9,7 +9,7 @@
 # for each of them.
 # Here we're assuming we only have one backend, 'test'. Add more depending on your
 # local job-server setup.
-BACKENDS=test
+BACKENDS=dwh
 
 # A Github developer token that has read access to private repos
 PRIVATE_REPO_ACCESS_TOKEN=
@@ -22,11 +22,11 @@ JOB_LOOP_INTERVAL=1.0
 ####################
 
 # The name of this backend
-BACKEND=test
-USING_DUMMY_DATA_BACKEND=True
+BACKEND=dwh
+USING_DUMMY_DATA_BACKEND=False
 
 # The DSN for accessing the database
-DEFAULT_DATABASE_URL=mssql+pyodbc://xxxx
+DEFAULT_DATABASE_URL=trino://<user>:<passwd>@host.docker.internal:8082/mysql/superset_dev
 
 # Database in which we can create temporary tables
 TEMP_DATABASE_NAME=OPENCoronaTempTables

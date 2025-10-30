@@ -26,6 +26,7 @@ def request_json(method, path, data=None):
     data = data or {}
     url = f"{base_url}/{path}"
     headers = {"Authorization": config.TASK_API_TOKEN}
+    print(f"Headers: {headers}")
     response = session.request(method, url, data=data, headers=headers)
     try:
         response.raise_for_status()

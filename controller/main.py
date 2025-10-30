@@ -389,7 +389,9 @@ def job_to_job_definition(job, task_id):
         input_job_ids=input_job_ids,
         output_spec=outputs,
         allow_database_access=job.requires_db,
+        # allow_database_access=True,
         database_name=job.database_name if job.requires_db else None,
+        # database_name="dwh",
         # in future, these may come from the JobRequest, but for now, we have
         # config defaults.
         cpu_count=config.DEFAULT_JOB_CPU_COUNT[job.backend],
